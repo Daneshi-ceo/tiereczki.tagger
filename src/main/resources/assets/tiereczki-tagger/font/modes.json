@@ -1,0 +1,13 @@
+{
+  "providers": [
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_sword.png",   "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_crystal.png", "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_axe.png",     "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_mace.png",    "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_pot.png",     "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_uhc.png",     "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_smp.png",     "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_nethop.png",  "ascent": 8, "height": 9, "chars": [""] },
+    { "type": "bitmap", "file": "tiereczki-tagger:font/mode_vanilla.png", "ascent": 8, "height": 9, "chars": [""] }
+  ]
+}
