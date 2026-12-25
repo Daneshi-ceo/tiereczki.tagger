@@ -13,7 +13,8 @@ import java.util.Locale;
  * Ikony trybow jako glify czcionki tiereczki-tagger:modes (font/modes.json).
  * Kazdy tryb ma 3 warianty ikony. Znak glifu = 0xE000 + indeks_trybu * 3 + (wariant - 1).
  *
- * Aby dodac tryb: dopisz go do MODES (na koncu!), dodaj 3 PNG (mode_<klucz>_1..3.png)
+ * Klucz trybu = klucz z API snapshotu (np. "ogv", "cart", "diasmp", "nethop").
+ * Aby dodac tryb: dopisz go do MODES (na koncu!), dodaj 3 PNG (mode_<nazwa>_1..3.png)
  * i 3 wpisy w font/modes.json z kolejnymi znakami.
  */
 public class ModeIcons {
@@ -24,7 +25,7 @@ public class ModeIcons {
             new Mode("", "Najwyższy"),
             new Mode("sword", "Sword"),
             new Mode("pot", "Pot"),
-            new Mode("nethpot", "NethPot"),
+            new Mode("nethop", "NethPot"),
             new Mode("axe", "Axe"),
             new Mode("uhc", "UHC"),
             new Mode("smp", "SMP"),
@@ -32,18 +33,18 @@ public class ModeIcons {
             new Mode("mace", "Mace"),
             new Mode("gildie", "Gildie"),
             new Mode("totemy", "Totemy"),
-            new Mode("ogvanilla", "OG Vanilla"),
+            new Mode("ogv", "OG Vanilla"),
             new Mode("speed", "Speed"),
-            new Mode("minecart", "Minecart"),
+            new Mode("cart", "Minecart"),
             new Mode("creeper", "Creeper"),
-            new Mode("dsmp", "DSMP"),
+            new Mode("diasmp", "DSMP"),
             new Mode("spearmace", "SpearMace")
     );
 
     private static final Style FONT = Style.EMPTY.withFont(
             new StyleSpriteSource.Font(Identifier.of(TiereczkiTagger.MOD_ID, "modes")));
 
-    /** Nazwa trybu z API -> klucz (male litery, bez znakow specjalnych), np. "OG Vanilla" -> "ogvanilla". */
+    /** Nazwa trybu z API -> klucz (male litery, bez znakow specjalnych), np. "Sword" -> "sword". */
     public static String key(String apiMode) {
         if (apiMode == null) return "";
         return apiMode.toLowerCase(Locale.ROOT).replaceAll("[^a-z0-9]", "");

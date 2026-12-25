@@ -13,8 +13,7 @@ import java.util.Map;
 /**
  * Konfiguracja: config/tiereczki-tagger.json
  *
- * WAZNE: apiUrlTemplate i nazwy pol JSON (patrz TierApi) trzeba dopasowac do
- * prawdziwego API tiereczki.pl. {name} zostanie podmienione nickiem gracza.
+ * snapshotUrl wskazuje na API tiereczki.pl (patrz TierApi).
  */
 public class Config {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -31,8 +30,8 @@ public class Config {
     public String selectedMode = "";
     /** Wybrany wariant ikony (1-3) dla kazdego trybu; brak wpisu = wariant 1. */
     public Map<String, Integer> iconVariants = new HashMap<>();
-    /** Szablon adresu API; {name} = nick gracza. DO UZUPELNIENIA. */
-    public String apiUrlTemplate = "https://tiereczki.pl/api/player/{name}";
+    /** Adres snapshotu API tiereczki.pl (wszyscy gracze w jednym zapytaniu). */
+    public String snapshotUrl = "https://polska-tierlista-api.qhimu77.workers.dev/api/v1/snapshot";
     public int cacheMinutes = 10;
 
     private static Config instance;

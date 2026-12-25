@@ -8,26 +8,25 @@ import net.minecraft.text.TextColor;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicBoolean;
 
-/** Cache tierow z asynchronicznym pobieraniem (nigdy nie blokuje watku renderu). */
+/** Cache snapshotu tierow z asynchronicznym pobieraniem (nigdy nie blokuje watku renderu). */
 public class TierCache {
-    private record Cached(List<TierApi.Entry> entries, long fetchedAt) {}
-
-    private static final Map<String, Cached> CACHE = new ConcurrentHashMap<>();
-    private static final Map<String, Long> IN_FLIGHT = new ConcurrentHashMap<>();
+    private static volatile Map<String, List<TierApi.Entry>> data = null;
+    private static volatile long fetchedAt = 0;
+    private static volatile long lastAttempt = 0;
+    private static final AtomicBoolean LOADING = new AtomicBoolean(false);
     private static final long RETRY_MS = 60_000;
 
     /** Zwraca tier-tekst do doklejenia albo null, jesli (jeszcze) nic nie ma. */
     public static Text tagFor(String playerName) {
         if (playerName == null) return null;
-        String key = playerName.toLowerCase(Locale.ROOT);
-        Cached c = CACHE.get(key);
-        long now = System.currentTimeMillis();
-        long ttl = Config.get().cacheMinutes * 60_000L;
-        if (c == null || now - c.fetchedAt > ttl) request(key, playerName, now);
-        if (c == null || c.entries.isEmpty()) return null;
-        TierApi.Entry e = pick(c.entries);
+        refreshIfNeeded();
+        Map<String, List<TierApi.Entry>> d = data;
+        if (d == null) return null;
+        List<TierApi.Entry> list = d.get(playerName.toLowerCase(Locale.ROOT));
+        if (list == null || list.isEmpty()) return null;
+        TierApi.Entry e = pick(list);
         if (e == null) return null;
         return format(e);
     }
@@ -43,16 +42,21 @@ public class TierCache {
         return out;
     }
 
-    private static void request(String key, String name, long now) {
-        Long started = IN_FLIGHT.get(key);
-        if (started != null && now - started < RETRY_MS) return;
-        IN_FLIGHT.put(key, now);
+    private static void refreshIfNeeded() {
+        long now = System.currentTimeMillis();
+        long ttl = Math.max(1, Config.get().cacheMinutes) * 60_000L;
+        if (data != null && now - fetchedAt < ttl) return;
+        if (now - lastAttempt < RETRY_MS) return;
+        if (!LOADING.compareAndSet(false, true)) return;
+        lastAttempt = now;
         Thread t = new Thread(() -> {
             try {
-                TierApi.fetch(name).ifPresent(list ->
-                        CACHE.put(key, new Cached(list, System.currentTimeMillis())));
+                TierApi.fetchSnapshot().ifPresent(m -> {
+                    data = m;
+                    fetchedAt = System.currentTimeMillis();
+                });
             } finally {
-                IN_FLIGHT.remove(key);
+                LOADING.set(false);
             }
         }, "tiereczki-fetch");
         t.setDaemon(true);
@@ -60,7 +64,9 @@ public class TierCache {
     }
 
     public static void clear() {
-        CACHE.clear();
+        data = null;
+        fetchedAt = 0;
+        lastAttempt = 0;
     }
 
     /** Wybrany kit z menu; "" = najwyzszy tier. Gdy gracz nie ma wybranego kitu -> null (brak tagu). */
@@ -114,7 +120,8 @@ public class TierCache {
             Text icon = ModeIcons.forMode(e.mode());
             if (icon != null) t.append(icon).append(Text.literal(" "));
         }
-        t.append(Text.literal("[" + e.tier().toUpperCase(Locale.ROOT) + "]")
+        String label = (e.retired() ? "R" : "") + e.tier().toUpperCase(Locale.ROOT);
+        t.append(Text.literal("[" + label + "]")
                 .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(colorRgb(e.tier()))).withBold(true)));
         return t;
     }
