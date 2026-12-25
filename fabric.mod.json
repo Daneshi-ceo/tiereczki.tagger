@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "tiereczki-tagger",
+  "version": "${version}",
+  "name": "Tiereczki Tagger",
+  "description": "Pokazuje tiery z tiereczki.pl przy nickach graczy (nametag i lista graczy).",
+  "authors": ["Tiereczki"],
+  "contact": { "homepage": "https://tiereczki.pl/" },
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["pl.tiereczki.tagger.TiereczkiTagger"]
+  },
+  "mixins": ["tiereczki-tagger.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

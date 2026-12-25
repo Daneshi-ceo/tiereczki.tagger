@@ -1,0 +1,463 @@
+{
+ "providers": [
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_najwyzszy_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue000"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_najwyzszy_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue001"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_najwyzszy_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue002"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_sword_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue003"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_sword_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue004"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_sword_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue005"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_pot_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue006"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_pot_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue007"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_pot_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue008"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_nethpot_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue009"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_nethpot_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_nethpot_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_axe_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_axe_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_axe_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_uhc_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue00f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_uhc_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue010"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_uhc_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue011"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_smp_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue012"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_smp_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue013"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_smp_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue014"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_crystal_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue015"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_crystal_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue016"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_crystal_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue017"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_mace_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue018"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_mace_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue019"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_mace_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_gildie_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_gildie_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_gildie_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_totemy_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_totemy_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue01f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_totemy_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue020"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_ogvanilla_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue021"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_ogvanilla_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue022"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_ogvanilla_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue023"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_speed_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue024"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_speed_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue025"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_speed_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue026"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_minecart_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue027"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_minecart_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue028"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_minecart_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue029"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_creeper_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02a"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_creeper_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02b"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_creeper_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02c"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_dsmp_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02d"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_dsmp_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02e"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_dsmp_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue02f"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_spearmace_1.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue030"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_spearmace_2.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue031"
+   ]
+  },
+  {
+   "type": "bitmap",
+   "file": "tiereczki-tagger:font/mode_spearmace_3.png",
+   "ascent": 8,
+   "height": 9,
+   "chars": [
+    "\ue032"
+   ]
+  }
+ ]
+}
