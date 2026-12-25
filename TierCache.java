@@ -122,9 +122,9 @@ public class TierCache {
         }
         Config cfg = Config.get();
         String core = (e.retired() ? "R" : "") + e.tier().toUpperCase(Locale.ROOT);
-        String label = cfg.showBrackets ? "[" + core + "]" : core;
+        String label = core; // Tier bez nawiasow.
         Style style = Style.EMPTY.withColor(TextColor.fromRgb(colorRgb(e.tier())));
-        if (cfg.boldTier) style = style.withBold(true);
+        style = style.withBold(false); // Cienka, niepogrubiona czcionka tieru.
         t.append(Text.literal(label).setStyle(style));
         return t;
     }

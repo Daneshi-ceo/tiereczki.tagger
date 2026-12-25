@@ -57,10 +57,9 @@ public class ModeIcons {
         return -1;
     }
 
+    /** W tej wersji uzywany jest wylacznie wariant ikony 1. */
     public static int variantFor(String key) {
-        Integer v = Config.get().iconVariants.get(key);
-        if (v == null) return 1;
-        return Math.max(1, Math.min(3, v));
+        return 1;
     }
 
     public static Text glyph(int modeIndex, int variant) {

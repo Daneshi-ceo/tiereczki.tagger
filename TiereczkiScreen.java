@@ -108,22 +108,15 @@ public class TiereczkiScreen extends Screen {
         toggle(xr, y, w, pos, () -> Config.get().tagBeforeName = !Config.get().tagBeforeName);
         y += step;
 
-        // wiersz 2: ikona + nawiasy
+        // wiersz 2: ikona trybu (tiery sa zawsze bez nawiasow i pogrubienia)
         toggle(xl, y, w, onOff("Ikona trybu: ", cfg.showModeIcon, "TAK", "NIE"),
                 () -> Config.get().showModeIcon = !Config.get().showModeIcon);
-        toggle(xr, y, w, onOff("Nawiasy [ ]: ", cfg.showBrackets, "TAK", "NIE"),
-                () -> Config.get().showBrackets = !Config.get().showBrackets);
         y += step;
 
-        // wiersz 3: pogrubienie + nad glowa
-        toggle(xl, y, w, onOff("Pogrubienie: ", cfg.boldTier, "TAK", "NIE"),
-                () -> Config.get().boldTier = !Config.get().boldTier);
-        toggle(xr, y, w, onOff("Nad głową: ", cfg.showInNametag, "TAK", "NIE"),
+        // wiersz 3: wyswietlanie nad glowa i na liscie TAB
+        toggle(xl, y, w, onOff("Nad głową: ", cfg.showInNametag, "TAK", "NIE"),
                 () -> Config.get().showInNametag = !Config.get().showInNametag);
-        y += step;
-
-        // wiersz 4: lista TAB
-        toggle(xl, y, w, onOff("Lista TAB: ", cfg.showInTabList, "TAK", "NIE"),
+        toggle(xr, y, w, onOff("Lista TAB: ", cfg.showInTabList, "TAK", "NIE"),
                 () -> Config.get().showInTabList = !Config.get().showInTabList);
         y += step + 4;
 
@@ -138,8 +131,8 @@ public class TiereczkiScreen extends Screen {
         modeLabel.append(ModeIcons.glyph(iconEditMode, ModeIcons.variantFor(editing.key())))
                 .append(Text.literal(" " + editing.name()));
         int modeW = 110;
-        int varW = 36;
-        int total = modeW + 3 * (varW + 4);
+        int varW = 44;
+        int total = modeW + varW + 4;
         int rx = cx - total / 2;
         if (rx < 4) rx = 4;
 
@@ -148,20 +141,14 @@ public class TiereczkiScreen extends Screen {
             clearAndInit();
         }).dimensions(rx, y, modeW, 20).build());
 
-        int current = ModeIcons.variantFor(editing.key());
-        for (int v = 1; v <= 3; v++) {
-            final int variant = v;
-            MutableText vl = Text.empty();
-            boolean on = v == current;
-            vl.append(Text.literal(on ? "[" : " ").formatted(Formatting.GOLD));
-            vl.append(ModeIcons.glyph(iconEditMode, v));
-            vl.append(Text.literal(on ? "]" : " ").formatted(Formatting.GOLD));
-            addDrawableChild(ButtonWidget.builder(vl, b -> {
-                Config.get().iconVariants.put(ModeIcons.MODES.get(iconEditMode).key(), variant);
-                Config.save();
-                clearAndInit();
-            }).dimensions(rx + modeW + 4 + (v - 1) * (varW + 4), y, varW, 20).build());
-        }
+        MutableText onlyVariant = Text.empty();
+        onlyVariant.append(ModeIcons.glyph(iconEditMode, 1));
+        onlyVariant.append(Text.literal(" 1").formatted(Formatting.GOLD));
+        addDrawableChild(ButtonWidget.builder(onlyVariant, b -> {
+            Config.get().iconVariants.put(ModeIcons.MODES.get(iconEditMode).key(), 1);
+            Config.save();
+            clearAndInit();
+        }).dimensions(rx + modeW + 4, y, varW, 20).build());
     }
 
     /** Przycisk przelacznika: wykonuje akcje, zapisuje config i odswieza ekran. */
