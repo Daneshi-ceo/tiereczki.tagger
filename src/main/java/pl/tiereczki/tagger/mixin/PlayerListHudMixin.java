@@ -2,7 +2,6 @@ package pl.tiereczki.tagger.mixin;
 
 import net.minecraft.client.gui.hud.PlayerListHud;
 import net.minecraft.client.network.PlayerListEntry;
-import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,8 +19,6 @@ public abstract class PlayerListHudMixin {
         if (!cfg.enabled || !cfg.showInTabList) return;
         Text tag = TierCache.tagFor(entry.getProfile().name());
         if (tag == null) return;
-        MutableText out = tag.copy();
-        out.append(cir.getReturnValue());
-        cir.setReturnValue(out);
+        cir.setReturnValue(TierCache.compose(cir.getReturnValue(), tag));
     }
 }

@@ -1,7 +1,6 @@
 package pl.tiereczki.tagger.mixin;
 
 import net.minecraft.entity.player.PlayerEntity;
-import net.minecraft.text.MutableText;
 import net.minecraft.text.Text;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -20,8 +19,6 @@ public abstract class PlayerEntityMixin {
         PlayerEntity self = (PlayerEntity) (Object) this;
         Text tag = TierCache.tagFor(self.getGameProfile().name());
         if (tag == null) return;
-        MutableText out = tag.copy();
-        out.append(cir.getReturnValue());
-        cir.setReturnValue(out);
+        cir.setReturnValue(TierCache.compose(cir.getReturnValue(), tag));
     }
 }

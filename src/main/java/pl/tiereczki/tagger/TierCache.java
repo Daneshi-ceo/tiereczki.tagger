@@ -27,7 +27,20 @@ public class TierCache {
         long ttl = Config.get().cacheMinutes * 60_000L;
         if (c == null || now - c.fetchedAt > ttl) request(key, playerName, now);
         if (c == null || c.entries.isEmpty()) return null;
-        return format(pick(c.entries));
+        TierApi.Entry e = pick(c.entries);
+        if (e == null) return null;
+        return format(e);
+    }
+
+    /** Sklada nick z tagiem: przed albo po nicku (wedlug configu). */
+    public static Text compose(Text original, Text tag) {
+        MutableText out = Text.empty();
+        if (Config.get().tagBeforeName) {
+            out.append(tag).append(Text.literal(" ")).append(original);
+        } else {
+            out.append(original).append(Text.literal(" ")).append(tag);
+        }
+        return out;
     }
 
     private static void request(String key, String name, long now) {
@@ -50,12 +63,14 @@ public class TierCache {
         CACHE.clear();
     }
 
+    /** Wybrany kit z menu; "" = najwyzszy tier. Gdy gracz nie ma wybranego kitu -> null (brak tagu). */
     private static TierApi.Entry pick(List<TierApi.Entry> entries) {
-        String pref = Config.get().preferredMode;
-        if (pref != null && !pref.isBlank()) {
+        String sel = Config.get().selectedMode;
+        if (sel != null && !sel.isBlank()) {
             for (TierApi.Entry e : entries) {
-                if (e.mode().equalsIgnoreCase(pref)) return e;
+                if (ModeIcons.key(e.mode()).equals(sel)) return e;
             }
+            return null;
         }
         TierApi.Entry best = entries.get(0);
         for (TierApi.Entry e : entries) {
@@ -99,7 +114,7 @@ public class TierCache {
             Text icon = ModeIcons.forMode(e.mode());
             if (icon != null) t.append(icon).append(Text.literal(" "));
         }
-        t.append(Text.literal("[" + e.tier().toUpperCase(Locale.ROOT) + "] ")
+        t.append(Text.literal("[" + e.tier().toUpperCase(Locale.ROOT) + "]")
                 .setStyle(Style.EMPTY.withColor(TextColor.fromRgb(colorRgb(e.tier()))).withBold(true)));
         return t;
     }

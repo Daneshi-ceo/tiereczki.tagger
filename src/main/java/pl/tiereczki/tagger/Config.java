@@ -7,6 +7,8 @@ import net.fabricmc.loader.api.FabricLoader;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Konfiguracja: config/tiereczki-tagger.json
@@ -23,8 +25,12 @@ public class Config {
     public boolean showInTabList = true;
     /** Pokazuj ikone trybu przed tierem (jesli dla trybu jest ikona). */
     public boolean showModeIcon = true;
-    /** Ktory tryb pokazywac. "" = najlepszy tier gracza ze wszystkich trybow. */
-    public String preferredMode = "";
+    /** Tier przed nickiem (true) albo po nicku (false). */
+    public boolean tagBeforeName = true;
+    /** Ktory tryb pokazywac (klucz, np. "sword"). "" = najwyzszy tier gracza ze wszystkich trybow. */
+    public String selectedMode = "";
+    /** Wybrany wariant ikony (1-3) dla kazdego trybu; brak wpisu = wariant 1. */
+    public Map<String, Integer> iconVariants = new HashMap<>();
     /** Szablon adresu API; {name} = nick gracza. DO UZUPELNIENIA. */
     public String apiUrlTemplate = "https://tiereczki.pl/api/player/{name}";
     public int cacheMinutes = 10;
