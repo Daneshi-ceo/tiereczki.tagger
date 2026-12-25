@@ -18,7 +18,7 @@ public abstract class PlayerEntityMixin {
         Config cfg = Config.get();
         if (!cfg.enabled || !cfg.showInNametag) return;
         PlayerEntity self = (PlayerEntity) (Object) this;
-        Text tag = TierCache.tagFor(self.getGameProfile().getName());
+        Text tag = TierCache.tagFor(self.getGameProfile().name());
         if (tag == null) return;
         MutableText out = tag.copy();
         out.append(cir.getReturnValue());
