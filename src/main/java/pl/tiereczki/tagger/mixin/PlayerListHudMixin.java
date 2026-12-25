@@ -18,7 +18,7 @@ public abstract class PlayerListHudMixin {
     private void tiereczki$addTier(PlayerListEntry entry, CallbackInfoReturnable<Text> cir) {
         Config cfg = Config.get();
         if (!cfg.enabled || !cfg.showInTabList) return;
-        Text tag = TierCache.tagFor(entry.getProfile().getName());
+        Text tag = TierCache.tagFor(entry.getProfile().name());
         if (tag == null) return;
         MutableText out = tag.copy();
         out.append(cir.getReturnValue());
